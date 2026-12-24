@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HA3 - Privacy policy</title>
+  <meta name="description" content="Privacy policy for HA3, a private self-hosted home automation server, and its read-only Gmail connection.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="name" href="index.html">HA3</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Privacy policy</h1>
+    <p class="muted">Effective date: 2026-12-15</p>
+
+    <p>
+      This policy explains how HA3 (Home Automation v3), a private, self-hosted home automation
+      server, uses data from the owner's Google account when the owner connects Gmail to it.
+    </p>
+
+    <h2 id="who">Who this applies to</h2>
+    <p>
+      HA3 runs on one server in one household's home. The Gmail connection is used only with the
+      server owner's own Google account. HA3 is not offered to anyone else: there are no sign-ups
+      and no other users. If you are not the owner, HA3 has no access to your account.
+    </p>
+
+    <h2 id="accessed">What data is accessed</h2>
+    <p>
+      HA3 asks Google for one permission only: <code>https://www.googleapis.com/auth/gmail.readonly</code>
+      (read-only access to Gmail). With it, HA3 can read email but cannot send, delete, label or
+      change any email.
+    </p>
+    <p>
+      Although this permission would allow reading the whole mailbox, HA3 deliberately reads much less:
+    </p>
+    <ul>
+      <li>
+        It searches Gmail for likely order and shipping emails (for example messages about purchases,
+        receipts or shipping, and messages from known shops and delivery carriers).
+      </li>
+      <li>For those candidates, it fetches only the sender, subject and date.</li>
+      <li>
+        It reads a message in full only if the sender and subject look like an order confirmation or
+        a shipping notice.
+      </li>
+      <li>All other mail is never fetched in full.</li>
+      <li>
+        If the owner turns on attachment reading (off by default), HA3 also downloads the PDF
+        attachments of those same order and shipping emails (for example invoices, receipts, packing
+        slips and customs or duty notices) and reads their text on the owner's own server. PDFs
+        attached to any other email are never downloaded.
+      </li>
+      <li>
+        HA3 looks at the web addresses of links in those same emails only to pick out a parcel
+        tracking number from a delivery carrier's tracking link. It never opens or follows a link.
+      </li>
+    </ul>
+
+    <h2 id="stored">What is stored</h2>
+    <p>
+      For matching order and shipping emails only, HA3 stores the following in its database on the
+      owner's server at home:
+    </p>
+    <ul>
+      <li>Order details: shop, order number, items, tax, total and order status.</li>
+      <li>Parcel details: carrier, tracking number, delivery status and expected delivery date.</li>
+      <li>The Gmail message id, thread id, sender, subject and date of the email the details came from.</li>
+      <li>
+        For a PDF attachment of a matching email: its file name, size, page count and a checksum
+        (SHA-256), what happened when it was read, and which of the details above came from it. Only
+        the details extracted from it are kept.
+      </li>
+    </ul>
+    <p>
+      The Google sign-in credentials HA3 needs (the OAuth client secret and the refresh token) are
+      stored encrypted on the owner's server.
+    </p>
+
+    <h2 id="not-stored">What is not stored</h2>
+    <ul>
+      <li>No email body is stored, for any email, including matching ones.</li>
+      <li>No attachment is stored: neither the PDF file nor its text, for any email.</li>
+      <li>No link or web address from an email is stored.</li>
+      <li>Emails that do not look like an order or shipping notice leave no record at all.</li>
+      <li>
+        HA3's logs record counts only (for example, how many messages or attachments were checked).
+        They never contain email bodies, attachment text, subjects or secrets.
+      </li>
+    </ul>
+
+    <h2 id="where">Where data is processed</h2>
+    <p>
+      All processing happens on the owner's own server at home. The only outside network calls HA3
+      makes for this feature are to Google's sign-in (OAuth) and Gmail API services. The check runs
+      once a night, and whenever the owner starts it by hand.
+    </p>
+
+    <h2 id="sharing">Sharing</h2>
+    <p>
+      None. Data from Gmail is not shared, sold, rented or transferred to any third party, and is not
+      used for advertising. No person other than the account owner reads it.
+    </p>
+
+    <h2 id="ai">AI and models</h2>
+    <ul>
+      <li>No email is sent to any cloud AI service.</li>
+      <li>
+        HA3 has an optional local AI model, which is off by default. If the owner turns it on, it may
+        help pick out order and parcel details from a message (and, if attachment reading is on, from
+        the text of its PDF attachments). It runs on the owner's own hardware on the home network, and
+        the message does not leave that network.
+      </li>
+      <li>
+        In future, the extracted order and parcel details may be shown by the household's local
+        assistant, which runs on the same private system.
+      </li>
+      <li>
+        Data from Gmail is not used to develop, improve or train generalized AI or machine-learning
+        models.
+      </li>
+    </ul>
+
+    <h2 id="limited-use">Google API Services User Data Policy</h2>
+    <div class="box">
+      <p>
+        HA3's use and transfer of information received from Google APIs to any other app will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+    </div>
+    <p>
+      In particular, data received from Google APIs is used only to provide the order and parcel
+      tracking feature described here; it is not transferred to third parties, not used for
+      advertising, not used to develop, improve or train generalized AI or machine-learning models,
+      and not read by any human other than the account owner.
+    </p>
+
+    <h2 id="retention">Retention and deletion</h2>
+    <p>
+      Stored order and parcel details are kept until the owner deletes them. The owner can remove all
+      stored email data at any time; the feature keeps its data in its own database tables, which the
+      owner can delete completely. Disconnecting Gmail in HA3, or revoking access in the Google
+      account, stops all further reads.
+    </p>
+
+    <h2 id="revoke">How to revoke access</h2>
+    <p>Access can be removed at any time in either of these ways:</p>
+    <ul>
+      <li>
+        In your Google Account, go to <strong>Security</strong> &rarr;
+        <strong>Third-party apps &amp; services</strong>, choose HA3 and select <strong>remove access</strong>
+        (the exact wording may vary slightly).
+      </li>
+      <li>Disconnect Gmail in HA3's settings.</li>
+    </ul>
+    <p>After access is removed, HA3 cannot read any more email.</p>
+
+    <h2 id="security">Security</h2>
+    <ul>
+      <li>The server runs inside the owner's home and is not offered as a public service.</li>
+      <li>Google credentials are stored encrypted.</li>
+      <li>Access to Gmail is read-only, so HA3 cannot change or delete email.</li>
+      <li>Logs contain counts only, never email content or secrets.</li>
+    </ul>
+
+    <h2 id="changes">Changes to this policy</h2>
+    <p>
+      If this policy changes, the new version will be posted on this page with a new effective date.
+    </p>
+
+    <h2 id="contact">Contact</h2>
+    <p>Questions about this policy: open an issue at <a href="https://github.com/CLIXXXCLIXX/ha3/issues">github.com/CLIXXXCLIXX/ha3/issues</a>. Issues are public, so please leave out anything private.</p>
+  </main>
+
+  <footer>
+    <p><a href="index.html">HA3 home</a> &middot; Effective date: 2026-12-15</p>
+  </footer>
+</body>
+</html>
